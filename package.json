@@ -1,7 +1,7 @@
 {
   "name": "path-payment-router",
-  "version": "0.1.0-incomplete",
-  "description": "Horizon strict-send path payment quote API",
+  "version": "1.0.0",
+  "description": "Horizon strict-send path payment quote & XDR API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

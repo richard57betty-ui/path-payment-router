@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>05. Path Payment Router</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
     .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
     input, button, textarea, select { padding: 8px 10px; margin: 4px 0; border-radius: 6px; border: 1px solid #94a3b8; font-size: 14px; }
     input, textarea, select { width: 100%; box-sizing: border-box; }
     button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
     button:hover { background: #1d4ed8; }
+    button.sec { background: #475569; }
     pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
-    .warn { background: #fef3c7; border-left: 4px solid #d97706; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+    .ok { background: #dcfce7; border-left: 4px solid #16a34a; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
   </style>
 </head>
 <body>
   <h1>05. Path Payment Router</h1>
-  <p>Fetch strict-send conversion paths across the Stellar DEX (Testnet).</p>
-  <div class="warn">This project is intentionally incomplete. Check <code>README.md</code> for the open tasks.</div>
+  <p>Fetch sorted SDEX strict-send quotes with slippage and prepare unsigned swap XDRs.</p>
   <div class="card"><input id="amt" value="10" /><input id="code" placeholder="Dest Asset Code" /><input id="issuer" placeholder="Dest Issuer G..." /><button onclick="q()">Get Quote</button><pre id="out">Waiting...</pre></div>
-  <script>async function q(){ const u=`/api/quote?amount=${amt.value}&destCode=${code.value}&destIssuer=${issuer.value}`; const r=await fetch(u); document.getElementById('out').textContent=JSON.stringify(await r.json(),null,2); }</script>
+  <script>async function q(){ const u=`/api/quote?amount=${amt.value}&destCode=${code.value}&destIssuer=${issuer.value}`; const r=await fetch(u); out.textContent=JSON.stringify(await r.json(),null,2); }</script>
 </body>
 </html>
